@@ -17,7 +17,7 @@ button:focus-visible{outline:2px solid white;outline-offset:4px}
 <main><h1>Standalone Player</h1><p id="status" role="status">Connecting…</p><button id="toggle" disabled>Play</button></main>
 <script>
 const statusText=document.getElementById('status'),button=document.getElementById('toggle');
-const labels=['Ready','Playing','Finishing cycle 2','Audio unavailable'];
+const labels=['Ready','Playing','Finishing current loop','Audio unavailable'];
 let pending=false,state=0,generation=0;
 function render(message){
  statusText.textContent=message||labels[state];

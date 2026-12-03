@@ -28,7 +28,7 @@ WebServer web(80);
 QueueHandle_t radioInbox, webInbox, webReply, completedBlocks;
 std::atomic<State> publicState{State::Silent};
 uint32_t clip_frames;
-uint64_t submitted_frames, transmitted_frames;
+uint64_t submitted_frames, transmitted_frames, stopAt_frames;
 uint32_t cursor_frames;
 uint32_t playerSession, remoteSession, lastHeartbeatSequence, lastCommand, lastHeartbeat_ms;
 bool heartbeatValid, remoteRun;
@@ -87,7 +87,7 @@ bool setupAudio() {
 }
 
 void fill(int16_t (&out)[Block_frames * 2]) {
-    const uint64_t limit_frames = state == State::Finishing ? pcm::minimumFrames(clip_frames) : UINT64_MAX;
+    const uint64_t limit_frames = state == State::Finishing ? stopAt_frames : UINT64_MAX;
     pcm::fillStereo<Block_frames>(out, clipStart, clip_frames, cursor_frames, submitted_frames,
                                   limit_frames, SampleDivisor);
 }
@@ -109,14 +109,14 @@ void start(bool byRemote) {
 }
 
 void requestStop() {
-    if (transmitted_frames >= pcm::minimumFrames(clip_frames)) stop();
-    else setState(State::Finishing);
+    if (state != State::Playing) return;
+    stopAt_frames = pcm::nextBoundary(transmitted_frames, clip_frames);
+    setState(State::Finishing);
 }
 
-void toggle(Kind action, bool byRemote) {
+void toggle(bool byRemote) {
     if (!audio) start(byRemote);
-    else if (action == Kind::Immediate) stop();
-    else if (state != State::Finishing) requestStop();
+    else requestStop();
 }
 
 void accountOutput() {
@@ -128,7 +128,7 @@ void accountOutput() {
         }
         transmitted_frames += Block_frames;
     }
-    if (state == State::Finishing && transmitted_frames >= pcm::minimumFrames(clip_frames)) stop();
+    if (state == State::Finishing && transmitted_frames >= stopAt_frames) stop();
 }
 
 void fillNext() {
@@ -168,7 +168,7 @@ void processRadio(uint32_t now_ms) {
         } else if (heartbeatValid && (packet.kind == Kind::Immediate || packet.kind == Kind::TwoCycles)) {
             if (radio::newer(packet.sequence, lastCommand)) {
                 lastCommand = packet.sequence;
-                toggle(packet.kind, true);
+                toggle(true);
             }
             radio::send(pairing::RemoteStaMac, radio::message(Kind::Ack, playerSession, remoteSession,
                                                               packet.sequence, state));
@@ -260,7 +260,6 @@ void setup() {
     } else {
         Serial.println("Could not start the access point. Local buttons remain available.");
     }
-    start(false);
 }
 
 void loop() {
@@ -271,13 +270,14 @@ void loop() {
         heartbeatValid = false;
         if (remoteRun && state == State::Playing) requestStop();
     }
-    if (immediate.pressed(now_ms)) toggle(Kind::Immediate, false);
+    const bool firstPress = immediate.pressed(now_ms);
+    const bool secondPress = twoCycles.pressed(now_ms);
     const bool highPress = highToggle.pressed(now_ms);
-    if (twoCycles.pressed(now_ms) || highPress) toggle(Kind::TwoCycles, false);
+    if (firstPress || secondPress || highPress) toggle(false);
     processRadio(now_ms);
     uint8_t webSignal;
     if (xQueueReceive(webInbox, &webSignal, 0) == pdTRUE) {
-        toggle(Kind::TwoCycles, false);
+        toggle(false);
         xQueueOverwrite(webReply, &state);
     }
     if (audio) fillNext();

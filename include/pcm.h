@@ -2,7 +2,9 @@
 #include <stdint.h>
 
 namespace pcm {
-constexpr uint64_t minimumFrames(uint32_t clip_frames) { return uint64_t(clip_frames) * 2; }
+constexpr uint64_t nextBoundary(uint64_t transmitted_frames, uint32_t clip_frames) {
+    return transmitted_frames - transmitted_frames % clip_frames + clip_frames;
+}
 
 // The output frame number includes silence. The cursor identifies the next frame in flash.
 template <uint32_t Block_frames>
