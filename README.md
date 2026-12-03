@@ -41,9 +41,9 @@ Disconnect USB power before assembly. The table identifies pins by **label**. Co
 
 **[Install the firmware in Chrome](https://powershell.one/S2-Mini-Basic-Siren-Engine/)**
 
-Connect the S2 Mini by USB, close any serial monitor, and open the installer in desktop Chrome. Select **Install player firmware**, choose the S2 serial port, and confirm. The installer includes the sound and uses the correct flash addresses automatically.
+Connect the S2 Mini with a USB data cable and close any serial monitor. Open the installer in desktop Chrome and click **Install player firmware**.
 
-Hold BOOT, then tap RESET to switch the board to bootloader mode. Once done, select the new USB connection shown in the dialog. Tap RESET after flashing if needed. The player boots silent.
+Leave the USB selection dialog open. On the board, hold BOOT, tap RESET, then release BOOT to enter bootloader mode. When the USB list updates, select **ESP32-S2** and click **Connect**. Confirm the installation when prompted. The installer includes the sound and uses the correct flash addresses automatically. Tap RESET after flashing if needed. The player boots silent.
 
 [Download the local installer ZIP](S2-Mini-Chrome-Installer.zip) if you prefer to serve the firmware from your own computer. Unzip it and run **Start installer.cmd** on Windows, or run `python3 start.py` from the extracted folder.
 
