@@ -43,7 +43,7 @@ Disconnect USB power before assembly. The table identifies pins by **label**. Co
 
 Connect the S2 Mini by USB, close any serial monitor, and open the installer in desktop Chrome. Select **Install player firmware**, choose the S2 serial port, and confirm. The installer includes the sound and uses the correct flash addresses automatically.
 
-If the board is absent, hold BOOT, tap RESET, release BOOT, and try again. Tap RESET after flashing if needed. The player boots silent.
+Hold BOOT, then tap RESET to switch the board to bootloader mode. Once done, select the new USB connection shown in the dialog. Tap RESET after flashing if needed. The player boots silent.
 
 [Download the local installer ZIP](S2-Mini-Chrome-Installer.zip) if you prefer to serve the firmware from your own computer. Unzip it and run **Start installer.cmd** on Windows, or run `python3 start.py` from the extracted folder.
 
