@@ -2,6 +2,8 @@
 
 This build plays the supplied 2.536-second mono recording from flash. It targets the LOLIN/WEMOS S2 Mini with an external MAX98357A breakout and boots silent. The PCM payload contains 111,833 samples at 44.1 kHz and retains their original values. Playback starts at a fixed 1/8 digital level. The audio buffer wraps from the final sample to the first during continuous playback.
 
+<a href="https://powershell.one/S2-Mini-Basic-Siren-Engine/"><img src="images/install-firmware.png" alt="Install S2 Mini firmware in Chrome" width="300"></a>
+
 ## Wiring
 
 Disconnect USB power before assembly. The table identifies pins by **label**. Confirm that the amplifier's label order matches the sandwich orientation before soldering.
