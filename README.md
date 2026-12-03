@@ -39,13 +39,13 @@ Disconnect USB power before assembly. The table identifies pins by **label**. Co
 
 ## Install from Chrome
 
-**[Install the firmware in Chrome](https://tobiaspsp.github.io/S2-Mini-Basic-Siren-Engine/)**
+**[Install the firmware in Chrome](https://powershell.one/S2-Mini-Basic-Siren-Engine/)**
 
 Connect the S2 Mini by USB, close any serial monitor, and open the installer in desktop Chrome. Select **Install player firmware**, choose the S2 serial port, and confirm. The installer includes the sound and uses the correct flash addresses automatically.
 
 If the board is absent, hold BOOT, tap RESET, release BOOT, and try again. Tap RESET after flashing if needed. The player starts looping at power-on.
 
-[Download the local installer ZIP](S2-Mini-Chrome-Installer.zip) if you prefer to serve the firmware from your own computer. Unzip it and run **Start installer.cmd** on Windows, or run \`python3 start.py\` from the extracted folder.
+[Download the local installer ZIP](S2-Mini-Chrome-Installer.zip) if you prefer to serve the firmware from your own computer. Unzip it and run **Start installer.cmd** on Windows, or run `python3 start.py` from the extracted folder.
 
 ## Build with PlatformIO and test
 
