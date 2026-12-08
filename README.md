@@ -47,7 +47,7 @@ Connect the S2 Mini with a USB data cable and close any serial monitor. Open the
 
 Leave the USB selection dialog open. On the board, hold BOOT, tap RESET, then release BOOT to enter bootloader mode. When the USB list updates, select **ESP32-S2** and click **Connect**. Confirm the installation when prompted. The installer includes the sound and uses the correct flash addresses automatically. Tap RESET after flashing if needed. The player boots silent.
 
-[Download the local installer ZIP](S2-Mini-Chrome-Installer.zip) if you prefer to serve the firmware from your own computer. Unzip it and run **Start installer.cmd** on Windows, or run `python3 start.py` from the extracted folder.
+[Download the local installer ZIP](https://powershell.one/S2-Mini-Basic-Siren-Engine/S2-Mini-Chrome-Installer.zip) if you prefer to serve the firmware from your own computer. Unzip it and run **Start installer.cmd** on Windows, or run `python3 start.py` from the extracted folder.
 
 ## Build with PlatformIO and test
 
@@ -57,3 +57,7 @@ Leave the USB selection dialog open. On the board, hold BOOT, tap RESET, then re
 4. For ESP-NOW, the optional **remote** environment targets an ESP32-C3 SuperMini. Its switches connect GPIO 0 and GPIO 1 to GND. Read the player's AP MAC and the remote's STA MAC via **?**, copy `include/pairing.example.h` to `include/pairing.local.h`, and enter both MACs and shared keys before rebuilding both targets. The example leaves pairing disabled until configured.
 
 The original asset is represented by `audio/clip.pcm`. To switch recordings, run `python tools/encode.py path/to/clip.wav` and rebuild. The input must be mono 44.1 kHz PCM16.
+
+## Publish a firmware update
+
+On GitHub, open **Actions → Publish firmware installer → Run workflow** and select the default branch. A successful run publishes the browser installer and refreshes the downloadable ZIP from the same firmware build. Download the ZIP again to refresh a local copy.
