@@ -92,6 +92,3 @@ All source code is provided, so you can open it in **PlatformIO** and compile it
 
 The original asset is represented by `audio/clip.pcm`. To switch recordings, run `python tools/encode.py path/to/clip.wav` and rebuild. The input must be mono 44.1 kHz PCM16.
 
-## Publish a firmware update
-
-On GitHub, open **Actions → Publish firmware installer → Run workflow** and select the default branch. A successful run publishes the browser installer and refreshes the downloadable ZIP from the same firmware build. Download the ZIP again to refresh a local copy.
