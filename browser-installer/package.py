@@ -64,6 +64,9 @@ manifest = {"name": config["name"], "version": version, "new_install_prompt_eras
 for name in ("index.html", "s2-mini.png"):
     shutil.copyfile(assets / "web" / name, output / name)
 
+preview = assets.parent / "audio" / "german-fire-truck-siren.wav"
+shutil.copyfile(preview, output / preview.name)
+
 zip_name = config["zip"]
 with ZipFile(output / zip_name, "w", ZIP_DEFLATED) as z:
     for name in ("index.html", "s2-mini.png", "manifest.json", *(part["path"] for part in parts)):
