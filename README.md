@@ -70,19 +70,22 @@ If in doubt, check these:
 
 [WEMOS S2 Mini schematic with physical header numbering](https://www.wemos.cc/en/latest/_static/files/sch_s2_mini_v1.0.0.pdf) · [ESP32-S2 GPIO functions](https://docs.espressif.com/projects/esp-idf/en/release-v5.4/esp32s2/api-reference/peripherals/gpio.html) · [MAX98357A datasheet and application schematics](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf)
 
-## Install from Chrome
+## Firmware
+
+You can upload a pre-compiled firmware directly from your Chrome browser. This is the easiest way and does not require any tools or knowledge.
 
 **[Install the firmware in Chrome](https://powershell.one/S2-Mini-Basic-Siren-Engine/)**
 
 Connect the S2 Mini with a USB data cable and close any serial monitor. Open the installer in desktop Chrome and click **Install player firmware**.
 
-Leave the USB selection dialog open. On the board, hold BOOT, tap RESET, then release BOOT to enter bootloader mode. When the USB list updates, select **ESP32-S2** and click **Connect**. Confirm the installation when prompted. The installer includes the sound and uses the correct flash addresses automatically. Tap RESET after flashing if needed. The player boots silent.
+**IMPORTANT:** Leave the USB selection dialog open. On the board, hold `BOOT`/`0`, tap `RESET`/`RST`, then release `BOOT`/`0` to enter bootloader mode. In the USB selection dialog, the available USB connection now changes to `ESP32-S2`. Select it, then click **Connect**. 
 
-[Download the local installer ZIP](https://powershell.one/S2-Mini-Basic-Siren-Engine/S2-Mini-Chrome-Installer.zip) if you prefer to serve the firmware from your own computer. Unzip it and run **Start installer.cmd** on Windows, or run `python3 start.py` from the extracted folder.
+Confirm the installation when prompted. The installer includes the sound and uses the correct flash addresses automatically. Tap RESET after flashing if needed. Note that the player boots silent. To play the sound, you need to press the push button once.
 
 ## Build with PlatformIO and test
+All source code is provided, so you can open it in **PlatformIO** and compile it yourself, or adjust the firmware to your needs.
 
-1. Open this folder in VS Code with PlatformIO. Upload the **player** environment to the S2 Mini. If USB upload fails to enter download mode, hold BOOT, tap RESET, then release BOOT and retry upload.
+1. Open this folder in VS Code with PlatformIO. Upload the **player** environment to the S2 Mini. If USB upload fails to enter download mode, hold `BOOT`/`0`, tap `RESET`/`RST`, then release `BOOT`/`0` and retry upload.
 2. Open the USB serial monitor at 115200 baud and send **?**. Join **Standalone Player** using the printed password and open the printed address. The web button also finishes the current clip when stopping.
 3. Press Play or a button to start. Request a stop partway through and verify the current 2.536-second clip finishes. The same rule applies to remote and heartbeat-loss stops. A stop close to the boundary can include a partial DMA block already queued. With SD disconnected, this stops I²S and relies on the amplifier's clock-loss response. Check audible stop latency and the loop seam on hardware.
 4. For ESP-NOW, the optional **remote** environment targets an ESP32-C3 SuperMini. Its switches connect GPIO 0 and GPIO 1 to GND. Read the player's AP MAC and the remote's STA MAC via **?**, copy `include/pairing.example.h` to `include/pairing.local.h`, and enter both MACs and shared keys before rebuilding both targets. The example leaves pairing disabled until configured.
