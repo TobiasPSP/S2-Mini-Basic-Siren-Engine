@@ -35,7 +35,7 @@ Disconnect USB power before assembly. The table identifies pins by **label**. Co
 | `SPK+` and `SPK−` | Speaker leads | Connect the speaker across these two outputs |
 | Momentary switch to `3V3` | `GPIO 39` | Active-high playback toggle |
 
-As you can see from the schematics, the `MAX98357A` is directly powered from USB 5 V input using pin `VIN`. The **S2 Mini** runs internally on 3.3 V. This is important for the amplifier to provide maximum output. As long as you do not connect `SD` and `GAIN`, the different voltage domains are no issue for the **S2 Mini**. Once you do connect amplifier control pins to the **S2 Mini**, you nned to adjust schematics to take into account the different voltages.
+The `MAX98357A` is directly powered from USB 5 V input using pin `VIN`. The **S2 Mini** runs internally on 3.3 V. This is important for the amplifier to provide maximum output. As long as you do not connect `SD` and `GAIN`, the different voltage domains are no issue for the **S2 Mini**. Once you do connect amplifier control pins to the **S2 Mini**, you nned to adjust schematics to take into account the different voltages.
 
 Use a USB supply that can power both the **S2 Mini** and the amplifier.
 
